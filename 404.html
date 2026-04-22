@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CustomLab — Not Found</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --fg: #ffffff;
+    --fg-dim: #7a7a82;
+    --accent: #6ea8ff;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body {
+    background: var(--bg);
+    color: var(--fg);
+    min-height: 100vh;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 300;
+    display: grid;
+    place-items: center;
+    padding: 2rem;
+    text-align: center;
+  }
+  body::after {
+    content:'';
+    position:fixed; inset:0; pointer-events:none;
+    background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.55) 100%);
+  }
+  .code {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 200;
+    font-size: clamp(5rem, 18vw, 11rem);
+    line-height: 1;
+    color: var(--fg);
+    letter-spacing: 0.02em;
+  }
+  .code em { font-style: normal; color: var(--accent); }
+  p {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--fg-dim);
+    margin: 1.5rem 0 2.5rem;
+  }
+  a {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--fg);
+    text-decoration: none;
+    padding: 0.9rem 1.8rem;
+    border: 1px solid rgba(255,255,255,0.2);
+    transition: all 0.3s ease;
+  }
+  a:hover {
+    background: var(--fg);
+    color: var(--bg);
+  }
+</style>
+</head>
+<body>
+  <div>
+    <div class="code">4<em>0</em>4</div>
+    <p>This door is not open</p>
+    <a href="/">Return</a>
+  </div>
+</body>
+</html>

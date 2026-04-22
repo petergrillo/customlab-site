@@ -465,10 +465,19 @@
     .corner.bl, .corner.br { bottom: 12px; }
     .corner.tl, .corner.bl { left: 12px; }
     .corner.tr, .corner.br { right: 12px; }
-    header { flex-direction: column; gap: 0.75rem; }
-    .meta { text-align: left; }
+    /* Keep header as a side-by-side row on mobile, just smaller + tighter */
+    header {
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 1rem;
+      font-size: 9.5px;
+      letter-spacing: 0.1em;
+    }
+    .badge { flex: 0 0 auto; gap: 0.5rem; }
+    .badge .dot { width: 16px; height: 16px; }
+    .meta { text-align: right; gap: 0.25rem; flex: 0 0 auto; }
     footer { font-size: 9px; }
-    footer .right { text-align: left; }
+    footer .right { text-align: right; }
     .cta {
       padding: 1rem 1.4rem;       /* taller touch target (~48px) */
       min-height: 44px;
@@ -479,8 +488,13 @@
     .veil { padding: 1rem; }
     /* Prevent iOS from auto-zooming form inputs */
     .field input, .field textarea { font-size: 16px; }
-    /* Slightly larger mono base on phones so meta info stays legible */
-    header { font-size: 10.5px; }
+  }
+
+  /* Extra-narrow phones: drop the "· Active" and "Node" lines to keep one line each */
+  @media (max-width: 400px) {
+    header { font-size: 9px; letter-spacing: 0.08em; gap: 0.75rem; }
+    .badge .active-suffix { display: none; }
+    .meta .tz-line { display: none; }
   }
 
   /* Hover-only interactions — don't fire on touch */
@@ -527,11 +541,11 @@
         <circle cx="20" cy="20" r="8"  fill="#90caf9"/>
         <circle cx="20" cy="20" r="3"  fill="#000000"/>
       </svg>
-      <span>Lab 001 · Active</span>
+      <span>Lab 001<span class="active-suffix"> · Active</span></span>
     </div>
     <div class="meta">
       <div>Est. <span class="val">06.01.2017</span></div>
-      <div id="tzline">—</div>
+      <div id="tzline" class="tz-line">—</div>
     </div>
   </header>
 
